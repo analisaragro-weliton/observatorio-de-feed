@@ -3,7 +3,8 @@
 ## Instalar para testar (Chrome ou Edge)
 
 1. `node bin/montar-extensao.mjs` (copia o código compartilhado para `lib/`)
-2. Abra `chrome://extensions` e ligue o **Modo do desenvolvedor**
+2. Abra `chrome://extensions` e ligue o **Modo do desenvolvedor** (e deixe
+   ligado: sem ele o navegador desliga a extensão na abertura seguinte)
 3. **Carregar sem compactação** → escolha a pasta `extensao`
 4. Clique no ícone da extensão, leia, marque "Li e quero participar"
 

@@ -107,7 +107,7 @@ export async function instalar(raiz) {
           el('li', {}, 'Baixe o arquivo: ', el('a', { href: '/observatorio-extensao.zip', download: 'observatorio-extensao.zip', texto: 'observatorio-extensao.zip' }), '.'),
           el('li', { texto: 'Clique no arquivo com o botão direito e escolha “Extrair tudo”. Guarde a pasta num lugar fixo: se ela for apagada, a extensão para.' }),
           el('li', {}, 'Digite ', el('code', { texto: 'chrome://extensions' }), ' na barra de endereço (no Edge, ', el('code', { texto: 'edge://extensions' }), ') e aperte Enter.'),
-          el('li', { texto: 'Ligue o “Modo do desenvolvedor”.' }),
+          el('li', { texto: 'Ligue o “Modo do desenvolvedor” e deixe ligado. Se ele for desligado depois, o navegador desliga a extensão.' }),
           el('li', { texto: 'Clique em “Carregar sem compactação” e escolha a pasta observatorio-extensao, a que tem o arquivo manifest.json dentro.' }),
           el('li', { texto: 'Clique no ícone da extensão, leia o texto e marque “Li e quero participar”.' })),
         el('p', {}, 'Depois, entre numa ', el('a', { href: '#/rodadas', texto: 'rodada' }), ' ou use o YouTube normalmente e envie quando quiser.'), ficha),
