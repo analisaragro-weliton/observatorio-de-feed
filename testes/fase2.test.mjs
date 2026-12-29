@@ -219,9 +219,14 @@ test('o espelho não grava nem envia nada', () => {
 test('só envio.js chama a rede, e só depois do clique em Enviar', () => {
   const dir = new URL('extensao/', raiz);
   const arquivos = readdirSync(dir, { recursive: true }).filter((f) => /\.(m?js)$/.test(f) && f !== 'envio.js');
-  const popup = readFileSync(new URL('popup.js', dir), 'utf8');
-  assert.match(popup, /\$\('enviar'\)\.addEventListener\('click'[\s\S]*permissions\.request[\s\S]*enviarDoacao\(/);
-  assert.equal((popup.match(/enviarDoacao\(/g) || []).length, 1);
+  const ler = (f) => readFileSync(new URL(f, dir), 'utf8');
+  assert.match(ler('doar.js'), /permissions\.request[\s\S]*confirm\([\s\S]*enviarDoacao\(/);
+  assert.match(ler('popup.js'), /\$\('enviar'\)\.addEventListener\('click'[\s\S]*doar\(/);
+  assert.match(ler('rodada.js'), /\$\('enviar-rodada'\)\.addEventListener\('click'[\s\S]*doar\(daRodada\(/);
+  const usos = (nome) => arquivos.filter((f) => ler(f).includes(nome));
+  assert.deepEqual(usos('enviarDoacao('), ['doar.js']);
+  assert.deepEqual(usos('await doar(').sort(), ['popup.js', 'rodada.js']);
+  assert.equal((ler('popup.js') + ler('rodada.js')).match(/\bdoar\(/g).length, 2);
   for (const f of arquivos) {
     assert.doesNotMatch(readFileSync(new URL(f, dir), 'utf8'), /fetch\(|XMLHttpRequest|WebSocket|sendBeacon/, f);
   }

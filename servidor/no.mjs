@@ -31,6 +31,8 @@ const PUBLICOS = {
   '/notas.js': ['../publico/notas.js', 'text/javascript; charset=utf-8'],
   '/verificar.js': ['../publico/verificar.js', 'text/javascript; charset=utf-8'],
   '/js/analise.mjs': ['../src/analise.mjs', 'text/javascript; charset=utf-8'],
+  '/js/convite.mjs': ['../src/convite.mjs', 'text/javascript; charset=utf-8'],
+  '/js/validar-nucleo.mjs': ['../src/validar-nucleo.mjs', 'text/javascript; charset=utf-8'],
   '/js/relatorio.mjs': ['../src/relatorio.mjs', 'text/javascript; charset=utf-8'],
   '/js/canonico-nucleo.mjs': ['../src/canonico-nucleo.mjs', 'text/javascript; charset=utf-8'],
   '/js/espelho.mjs': ['../src/espelho.mjs', 'text/javascript; charset=utf-8'],
@@ -70,7 +72,7 @@ function servirArquivo(res, [rel, tipo], extra = {}, conhecido = '') {
   res.end(igual ? undefined : corpo);
 }
 
-export const VERSAO = '0.6.0';
+export const VERSAO = '0.7.0';
 const LIMITE_CORPO = 1024 * 1024;
 const LIMITE_LOG = 500;
 const POSTS_POR_MINUTO = 20;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Ciclo de auditoria, do convite ao relatório publicado.
 //
-//   node bin/rodada.mjs nova --topico "reforma tributária" --quando "10/12 às 20h"
+//   node bin/rodada.mjs nova --topico "reforma tributária" --quando "10/12 às 20h" [--no <url>]
 //       sorteia o código da rodada e imprime o convite para mandar aos participantes
 //
 //   node bin/rodada.mjs fechar <codigo> --no <url> --chave minha-chave.json --titulo "…" [--seco]
@@ -17,6 +17,7 @@ import { assinar, conferirAssinatura } from '../src/assinatura.mjs';
 import { calcularResultados } from '../src/relatorio.mjs';
 import { metodologiaLocal, conferirRelatorio } from '../src/metodologia.mjs';
 import { baixarLog } from '../src/verificar.mjs';
+import { recusaDoTopico } from '../src/convite.mjs';
 
 const [cmd, ...args] = process.argv.slice(2);
 const opc = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
@@ -52,23 +53,23 @@ function imprimir(res) {
 if (cmd === 'nova') {
   const topico = opc('--topico');
   if (!topico) sair('informe --topico');
-  if (/@|https?:|www\.|\d{5,}/.test(topico) || [...topico].length > 60) sair('tópico com cara de dado pessoal ou maior que 60 caracteres');
+  const recusa = recusaDoTopico(topico);
+  if (recusa) sair(recusa);
   const codigo = randomBytes(8).toString('hex');
   console.log(`Código da rodada: ${codigo}\n`);
   console.log('--- convite (copie e mande aos participantes) ---');
-  console.log(`Rodada de auditoria do Observatório de feed.
-${opc('--quando') ? `Quando: ${opc('--quando')}\n` : ''}
-1. Na extensão, em "Par de auditoria", preencha:
-   código: ${codigo}
-   tópico: ${topico}
-2. No YouTube, busque exatamente: ${topico}
-3. Role a lista até o fim da primeira tela e um pouco mais.
-4. Espere um minuto, volte ao início do YouTube e repita a mesma busca.
-   A repetição mostra quanto a lista muda sozinha, sem trocar de pessoa.
-5. Na extensão, clique em "Enviar ao observatório".
+  const quando = opc('--quando') || '';
+  const no = new URL(opc('--no') || 'https://observatorio.analisaragro.com.br').origin;
+  console.log(`Você está convidado para uma rodada do Observatório de feed.
 
-Use a sua conta normal, do jeito que você usa todo dia. É a diferença
-entre as contas que a rodada mede.`);
+Várias pessoas fazem a mesma busca no YouTube, na mesma hora, cada uma na sua
+conta de todo dia. É a diferença entre as contas que a rodada mede.
+
+Busca: "${topico}"
+${quando ? `Quando: ${quando}\n` : ''}Onde: num computador, com Chrome ou Edge
+
+Abra o link no computador e siga os três passos:
+${no}/#/rodada/${codigo}?${new URLSearchParams({ topico, quando, convite: '1' })}`);
 } else if (cmd === 'fechar') {
   const [codigo] = args;
   const no = opc('--no');

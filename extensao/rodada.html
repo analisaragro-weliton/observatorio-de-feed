@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Rodada | Observatório de feed</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="rodada">
+  <header class="topo"><p class="marca">Observatório de feed</p></header>
+  <main>
+    <section id="sem-rodada" hidden>
+      <h1>Nenhuma rodada por aqui</h1>
+      <p>Abra o link do convite que você recebeu. A rodada aparece nesta página.</p>
+    </section>
+
+    <section id="convite" hidden>
+      <h1>Você foi convidado para uma rodada</h1>
+      <p>Várias pessoas fazem a mesma busca no YouTube, cada uma na sua conta. Depois dá para ver o quanto as listas mudam de uma pessoa para outra.</p>
+      <p class="busca">Busca combinada: <b id="convite-topico"></b></p>
+      <div id="consentimento" hidden>
+        <p>Esta extensão anota a <b>ordem</b> do que o YouTube mostra na tela inicial e nas buscas, e se cada item era anúncio.</p>
+        <p><b>Não lê:</b> sua conta, títulos, comentários, mensagens, o que você digita. A busca digitada não é guardada.</p>
+        <p>O id de cada vídeo e canal vira um código antes de ser guardado. Nada sai do seu computador sem você clicar em enviar ou baixar o arquivo.</p>
+        <label class="marcar"><input type="checkbox" id="li"> Li e quero participar</label>
+      </div>
+      <p class="aviso" id="troca" hidden></p>
+      <button id="entrar" class="principal">Entrar na rodada</button>
+      <button id="recusar">Agora não</button>
+    </section>
+
+    <section id="andamento" hidden>
+      <h1 id="titulo"></h1>
+      <ol class="passos">
+        <li id="passo-1">
+          <h2>Faça a busca</h2>
+          <p>O botão abre o YouTube já com a busca. Entre na sua conta de todo dia e role a lista até a contagem abaixo chegar a 20.</p>
+          <p class="contagem" id="conta-1"></p>
+          <button id="buscar-1">Fazer a busca</button>
+        </li>
+        <li id="passo-2">
+          <h2>Espere um minuto e repita</h2>
+          <p>A repetição mostra quanto a lista muda sozinha, sem trocar de pessoa.</p>
+          <p class="contagem" id="conta-2"></p>
+          <button id="buscar-2">Repetir a busca</button>
+        </li>
+        <li id="passo-3">
+          <h2>Envie</h2>
+          <p>Vão só as buscas desta rodada, sem nada que identifique você. O que é enviado fica público e não se apaga.</p>
+          <button id="enviar-rodada">Enviar as buscas da rodada</button>
+          <p id="envio-msg" role="status"></p>
+          <p id="acompanhar" hidden><a id="acompanhar-link" target="_blank" rel="noopener noreferrer">Acompanhar a rodada no site</a></p>
+        </li>
+      </ol>
+      <button id="sair">Sair desta rodada</button>
+    </section>
+  </main>
+  <script type="module" src="rodada.js"></script>
+</body>
+</html>

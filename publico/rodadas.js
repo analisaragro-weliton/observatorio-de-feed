@@ -2,6 +2,7 @@
 // cada um com o botão que refaz a conta neste navegador.
 import { el, api, pct, num, curto, quando, sha256, canonico, conferirAssinatura, assinar, ed25519Disponivel, barras, tabela, verTabela, copiar, aviso } from './comum.js';
 import { calcularResultados, diferencas, normalizarFonte, VERSAO_METODOLOGIA } from '/js/relatorio.mjs';
+import { linkDoConvite, recusaDoTopico } from '/js/convite.mjs';
 import { topoDePagina } from './paginas.js';
 import { aoSair } from './app.js';
 import { identidadeOuNova, publicar, agoraIso } from './notas.js';
@@ -48,6 +49,8 @@ function formularioNova() {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!topico.value.trim() || !data.value) { saida.replaceChildren(aviso('Preencha o tópico e a hora.', 'erro')); return; }
+    const recusa = recusaDoTopico(topico.value);
+    if (recusa) { saida.replaceChildren(aviso(`Troque a busca: ${recusa}.`, 'erro')); return; }
     const codigo = sortearCodigo();
     const hora = new Date(data.value).toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'short' });
     location.hash = `#/rodada/${codigo}?${new URLSearchParams({ topico: topico.value.trim(), quando: hora })}`;
@@ -96,14 +99,30 @@ function formularioFechar(codigo, topico, depois) {
     el('p', { texto: 'O seu navegador faz a conta e assina o relatório com a sua identidade de autor, a mesma das notas. Se você ainda não tem uma, ela é criada agora e fica só neste navegador.' }), form);
 }
 
+// Quem recebeu o link: três passos, sem código para digitar.
+function passosDoConvidado(codigo, { topico, quando }) {
+  return el('section', { class: 'painel painel-destaque' },
+    el('h2', { texto: 'Como participar' }),
+    quando ? el('p', {}, 'Quando: ', el('strong', { texto: quando }), '. Pode instalar antes e fazer a busca na hora.') : null,
+    el('ol', { class: 'passos' },
+      el('li', {}, 'Num computador, com Chrome ou Edge, ', el('a', { href: '#/instalar', target: '_blank', rel: 'noopener', texto: 'instale a extensão' }), '. Leva dois minutos, e só na primeira vez.'),
+      el('li', { texto: 'Na hora marcada, clique no botão abaixo. A extensão abre a página da rodada e mostra o que fazer.' }),
+      el('li', { texto: 'Faça a busca duas vezes e envie. Vão só essas duas buscas, sem nada que identifique você.' })),
+    el('a', { class: 'botao', href: linkDoConvite(codigo, topico), target: '_blank', rel: 'noopener noreferrer', texto: 'Entrar na rodada' }),
+    el('p', { class: 'miudo', texto: 'Se abrir só o YouTube, a extensão ainda não está instalada neste navegador. No celular não funciona.' }));
+}
+
 async function rodada(raiz, codigo, params) {
   if (!/^[0-9a-f]{16}$/.test(codigo)) { raiz.append(topoDePagina('Rodada não encontrada', 'O código de uma rodada tem 16 caracteres, de 0 a 9 e de a até f.')); return; }
   const vivo = el('div', { class: 'ao-vivo', 'aria-live': 'polite' });
   const relatorios = el('div', { class: 'relatorios' });
   const fechar = el('div');
   const partes = [];
-  if (params.topico) {
-    const convite = `Rodada do Observatório de feed\n\nBusque no YouTube, logado na sua conta: "${params.topico}"\nQuando: ${params.quando}\nCódigo da rodada: ${codigo}\n\nAinda não tem a extensão? Instale em ${location.origin}/#/instalar\n\n1. Na extensão do observatório, preencha o código e o tópico da rodada e clique em "Salvar par".\n2. Na hora marcada, faça a busca e role a lista até passar de 20 vídeos.\n3. Espere um minuto, volte ao início do YouTube e repita a mesma busca. Isso mostra quanto a lista muda sozinha.\n4. Clique em "Enviar ao observatório".\n\nAcompanhe: ${location.origin}/#/rodada/${codigo}`;
+  const convidado = params.convite === '1' && !recusaDoTopico(params.topico);
+  if (convidado) partes.push(passosDoConvidado(codigo, params));
+  else if (params.topico) {
+    const link = `${location.origin}/#/rodada/${codigo}?${new URLSearchParams({ topico: params.topico, quando: params.quando || '', convite: '1' })}`;
+    const convite = `Você está convidado para uma rodada do Observatório de feed.\n\nVárias pessoas fazem a mesma busca no YouTube, na mesma hora, cada uma na sua conta. Depois dá para ver o quanto a lista muda de uma pessoa para outra. Leva cinco minutos e ninguém é identificado.\n\nBusca: "${params.topico}"\n${params.quando ? `Quando: ${params.quando}\n` : ''}Onde: num computador, com Chrome ou Edge\n\nAbra o link no computador e siga os três passos:\n${link}`;
     const botao = el('button', { type: 'button', class: 'botao-secundario', texto: 'Copiar o convite' });
     botao.addEventListener('click', () => copiar(convite, botao));
     partes.push(el('section', { class: 'painel painel-destaque' },
@@ -112,7 +131,9 @@ async function rodada(raiz, codigo, params) {
       el('pre', { class: 'convite', texto: convite }), botao));
   }
   raiz.append(
-    topoDePagina(params.topico ? `Rodada: ${params.topico}` : 'Rodada de auditoria', `Código ${codigo}`),
+    convidado
+      ? topoDePagina('Você foi convidado para uma rodada', `Todos vão buscar “${params.topico}” no YouTube, cada um na sua conta. Depois dá para ver o quanto a lista muda de uma pessoa para outra.`)
+      : topoDePagina(params.topico ? `Rodada: ${params.topico}` : 'Rodada de auditoria', `Código ${codigo}`),
     el('div', { class: 'faixa' }, ...partes, el('section', { class: 'painel' }, el('h2', { texto: 'Ao vivo' }), vivo)),
     el('div', { class: 'faixa faixa-clara' }, el('div', { class: 'faixa-cabeca' }, el('h2', { texto: 'Relatório' })), fechar, relatorios));
 
@@ -121,14 +142,14 @@ async function rodada(raiz, codigo, params) {
     try {
       const r = await api(`/v1/rodadas/${codigo}`);
       const prev = r.previa;
-      vivo.replaceChildren(
+      vivo.replaceChildren(...[
         el('div', { class: 'numeros numeros-compactos' },
           el('div', { class: 'numero' }, el('span', { class: 'numero-n', texto: num(r.perfis) }), el('span', { class: 'numero-r', texto: r.perfis === 1 ? 'pessoa enviou' : 'pessoas enviaram' })),
           el('div', { class: 'numero' }, el('span', { class: 'numero-n', texto: num(r.sessoes) }), el('span', { class: 'numero-r', texto: 'sessões recebidas' })),
           el('div', { class: 'numero' }, el('span', { class: 'numero-n', texto: prev ? pct(prev.semelhanca) : '—' }), el('span', { class: 'numero-r', texto: 'semelhança média até agora' }))),
         el('div', { class: 'progresso', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 5, 'aria-valuenow': Math.min(5, r.perfis), 'aria-label': 'pessoas até o mínimo de cinco' }, larguraProgresso(r.perfis)),
         el('p', { class: 'miudo', texto: r.perfis >= 5 ? 'Mínimo de cinco pessoas atingido: a rodada pode ser fechada e o relatório publicado.' : `${r.perfis === 4 ? 'Falta 1 pessoa' : `Faltam ${5 - r.perfis} pessoas`} para o mínimo de cinco. Esta página se atualiza sozinha a cada 10 segundos.` }),
-        prev ? el('p', { class: 'miudo', texto: 'A prévia muda a cada envio e não vale como resultado: o número oficial é o do relatório assinado.' }) : null);
+        prev ? el('p', { class: 'miudo', texto: 'A prévia muda a cada envio e não vale como resultado: o número oficial é o do relatório assinado.' }) : null].filter(Boolean));
       if (r.relatorios.length !== ultimo) {
         ultimo = r.relatorios.length;
         if (ultimo) fechar.replaceChildren();

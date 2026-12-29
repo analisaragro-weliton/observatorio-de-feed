@@ -6,31 +6,27 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body class="popup">
-  <h1>Observatório de feed</h1>
+  <header class="topo"><p class="marca">Observatório de feed</p></header>
 
   <section id="sem-consentimento" hidden>
     <p>Esta extensão anota a <b>ordem</b> do que o YouTube mostra na tela inicial e nas buscas, e se cada item era anúncio.</p>
     <p><b>Não lê:</b> sua conta, títulos, comentários, mensagens, o que você digita. A busca digitada não é guardada.</p>
-    <p>O id de cada vídeo e canal vira um código antes de ser guardado. Nada sai do seu computador sem você baixar o arquivo e entregá-lo.</p>
-    <label><input type="checkbox" id="li"> Li e quero participar</label>
-    <button id="aceitar" disabled>Começar a anotar</button>
+    <p>O id de cada vídeo e canal vira um código antes de ser guardado. Nada sai do seu computador sem você clicar em enviar ou baixar o arquivo.</p>
+    <label class="marcar"><input type="checkbox" id="li"> Li e quero participar</label>
+    <button id="aceitar" class="principal" disabled>Começar a anotar</button>
   </section>
 
   <section id="com-consentimento" hidden>
     <p class="estado">Anotando no YouTube. <span id="n-sessoes">0</span> sessões, <span id="n-itens">0</span> itens.</p>
     <p class="aviso" id="recusas" hidden></p>
 
-    <fieldset>
-      <legend>Par de auditoria</legend>
-      <p class="miudo">Preencha só se o núcleo combinou uma rodada com você. A busca que for exatamente este tópico entra na comparação.</p>
-      <input id="par-codigo" placeholder="código da rodada (16 caracteres)" maxlength="16">
-      <input id="par-topico" placeholder="tópico combinado" maxlength="60">
-      <button id="par-salvar">Salvar par</button>
-      <p class="aviso" id="par-erro" hidden></p>
-    </fieldset>
+    <div id="na-rodada" class="busca" hidden>
+      <p>Rodada: <b id="par-atual"></b></p>
+      <button id="abrir-rodada" class="principal">Continuar a rodada</button>
+    </div>
 
     <fieldset>
-      <legend>Enviar ao observatório</legend>
+      <legend>Enviar tudo ao observatório</legend>
       <input id="no-url" placeholder="https://…">
       <input id="no-chave" type="password" autocomplete="off" placeholder="chave de acesso (só se o nó for fechado)">
       <button id="enviar">Enviar minha doação</button>
@@ -43,6 +39,14 @@
     </div>
     <details>
       <summary>Mais</summary>
+      <fieldset>
+        <legend>Entrar numa rodada pelo código</legend>
+        <p class="miudo">O link do convite já faz isto. Use só se você recebeu o código sem o link.</p>
+        <input id="par-codigo" aria-label="Código da rodada" placeholder="código (16 caracteres)" maxlength="16">
+        <input id="par-topico" aria-label="Busca combinada" placeholder="busca combinada" maxlength="60">
+        <button id="par-salvar">Salvar</button>
+        <p class="aviso" id="par-erro" hidden></p>
+      </fieldset>
       <button id="pausar">Pausar (retira o consentimento)</button>
       <button id="trocar">Trocar meu pseudônimo</button>
       <button id="apagar" class="perigo">Apagar tudo que foi anotado</button>

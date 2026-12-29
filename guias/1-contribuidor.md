@@ -23,6 +23,14 @@ trocá-lo quando quiser.
 4. Quando quiser doar, clique em **Enviar minha doação**. O navegador pergunta
    se a extensão pode falar com o endereço do observatório: aceite.
 
+## Se você recebeu um convite para uma rodada
+
+1. Abra o link do convite no computador e instale a extensão, se ainda não tem.
+2. Na hora marcada, clique em **Entrar na rodada**. A extensão abre uma página
+   com a busca combinada.
+3. Faça a busca, espere um minuto e repita. A página conta os itens anotados.
+4. Clique em **Enviar as buscas da rodada**. Vão só essas buscas.
+
 ## Antes de enviar, saiba
 
 - O que entra no observatório **fica público e não se apaga**. É anônimo, mas

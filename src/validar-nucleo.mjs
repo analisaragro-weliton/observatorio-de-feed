@@ -74,6 +74,9 @@ const CARA_DE_PESSOAL = [
   [/\d{5,}/, 'sequência longa de dígitos (telefone, documento)'],
 ];
 
+// → o motivo, ou null.
+export const caraDePessoal = (texto) => CARA_DE_PESSOAL.find(([re]) => re.test(texto))?.[1] ?? null;
+
 function regrasExtras(lote, erros) {
   const itens = Array.isArray(lote.itens) ? lote.itens : [];
   itens.forEach((it, i) => {
@@ -99,9 +102,8 @@ function regrasExtras(lote, erros) {
       erros.push('$.contexto.par_auditoria: par de auditoria só em contexto de busca');
     }
     if (typeof ctx.topico === 'string') {
-      for (const [re, motivo] of CARA_DE_PESSOAL) {
-        if (re.test(ctx.topico)) erros.push(`$.contexto.topico: parece dado pessoal (${motivo})`);
-      }
+      const motivo = caraDePessoal(ctx.topico);
+      if (motivo) erros.push(`$.contexto.topico: parece dado pessoal (${motivo})`);
     }
   }
 }

@@ -13,11 +13,13 @@
 |---|---|---|
 | Coletor | YouTube: tela inicial, busca, shorts | Lote anonimizado, no armazenamento da extensão, até 200 sessões |
 | Doação | botão "Baixar minha doação" | Gera um arquivo; nada é enviado sozinho |
+| Rodada | link do convite, ou “Continuar a rodada” | O convite aceito; envia só as buscas da rodada, no clique |
 | Painel | botão "Abrir painel" | Nada: calcula na hora, sobre as suas sessões e as importadas |
 | Espelho | botão "Espelho" | Nada: lê os arquivos do Google em memória e esquece ao fechar |
 
 Permissões: só `storage`, e só roda em `www.youtube.com`. A única chamada de rede
-está em `envio.js`, depois do clique em Enviar, e um teste reprova se aparecer outra.
+está em `envio.js`, chamada por `doar.js` depois do clique em Enviar, e um teste reprova
+se aparecer outra.
 
 ## Caminho do dado
 

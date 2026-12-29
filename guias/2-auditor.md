@@ -21,7 +21,10 @@ node bin/rodada.mjs nova --topico "reforma tributária" --quando "10/12 às 20h"
 ```
 
 O programa sorteia o código e imprime o convite. Mande o convite inteiro aos
-participantes.
+participantes. Dá no mesmo criar pelo site, em **Rodadas**.
+
+O convite traz um link. Quem abre vê três passos: instalar a extensão, entrar na
+rodada com um clique e enviar as duas buscas. Ninguém digita código.
 
 ## 3. Fechar e conferir antes de publicar
 

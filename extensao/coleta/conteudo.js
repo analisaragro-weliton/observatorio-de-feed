@@ -1,4 +1,4 @@
-// Content script. Não faz nada sem consentimento. Lê a lista de tempos em tempos
+// Content script. Não anota nada sem consentimento. Lê a lista de tempos em tempos
 // e manda ao service worker, que transforma os ids em códigos e guarda.
 // A consulta digitada na busca NUNCA sai daqui: só é comparada com o tópico do
 // par de auditoria, e o que segue é "casou" (com o tópico combinado) ou nada.
@@ -49,6 +49,13 @@
   function agendar() {
     if (timer) return;
     timer = setTimeout(() => { timer = null; ler(); }, ESPERA_MS);
+  }
+
+  // Link de convite: quem confere e abre a página da rodada é o service worker. Tirar
+  // o convite do endereço evita que ele volte a cada recarga.
+  if (location.hash.startsWith('#observatorio=')) {
+    chrome.runtime.sendMessage({ tipo: 'convite', ancora: location.hash }).catch(() => {});
+    history.replaceState(history.state, '', location.pathname + location.search);
   }
 
   new MutationObserver(agendar).observe(document.documentElement, { childList: true, subtree: true });

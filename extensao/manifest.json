@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Observatório de feed",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Doa, com seu consentimento, a ordem do que o feed mostrou — sem dado pessoal. Código aberto.",
   "permissions": ["storage"],
   "optional_host_permissions": ["https://*/*"],

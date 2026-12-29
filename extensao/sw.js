@@ -3,19 +3,30 @@
 import { montarLote } from './lib/lote.mjs';
 import { validarLoteCom } from './lib/validar-nucleo.mjs';
 import { ESQUEMA } from './lib/esquema.mjs';
+import { lerConvite } from './lib/convite.mjs';
 
 const MAX_SESSOES = 200;
 
 chrome.runtime.onMessage.addListener((msg, remetente, responder) => {
-  if (msg?.tipo !== 'leitura') return false;
-  // Só aceita leitura vinda dos content scripts desta extensão.
+  // Só aceita recado vindo dos content scripts desta extensão.
   if (remetente.id !== chrome.runtime.id || !remetente.tab) return false;
+  if (msg?.tipo === 'convite') { convidar(msg.ancora, remetente.tab.id); return false; }
+  if (msg?.tipo !== 'leitura') return false;
   // Uma gravação por vez: duas abas lendo juntas não podem se sobrescrever.
   fila = fila.then(() => guardar(msg)).then(responder, (e) => responder({ erro: String(e) }));
   return true;
 });
 
 let fila = Promise.resolve();
+
+// O link só mostra o convite. Entrar na rodada depende do clique da pessoa.
+async function convidar(ancora, aba) {
+  const convite = lerConvite(ancora);
+  if (!convite) return;
+  const { par, consentimento } = await chrome.storage.local.get(['par', 'consentimento']);
+  if (!(consentimento?.aceito && par?.codigo === convite.codigo)) await chrome.storage.local.set({ convite });
+  await chrome.tabs.update(aba, { url: chrome.runtime.getURL('rodada.html') });
+}
 
 async function guardar(msg) {
   const { consentimento, lotes = {}, recusas = 0 } =
