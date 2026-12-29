@@ -28,8 +28,10 @@ rodada com um clique e enviar as duas buscas. Ninguém digita código.
 
 ## 3. Fechar e conferir antes de publicar
 
-**Pelo site (mais simples):** abra a página da rodada. Com cinco pessoas ou mais,
-aparece "Fechar esta rodada": o navegador faz a conta, assina e publica.
+**Pelo site (mais simples):** abra a página da rodada pelo endereço de quem
+organiza, sem o link do convite. Com cinco pessoas ou mais, aparece "Fechar esta
+rodada": o navegador faz a conta, assina e publica. Espere todos enviarem, porque
+o relatório não se apaga. Quem entra pelo convite não vê esse botão.
 
 **Pela linha de comando:**
 

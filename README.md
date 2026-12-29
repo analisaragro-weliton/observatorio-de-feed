@@ -7,7 +7,7 @@ aparelho.
 Projeto independente. Não faz parte da Analisar Agro e não compartilha código nem
 banco com ela.
 
-No ar: **https://observatorio.analisaragro.com.br** (0.7.0)
+No ar: **https://observatorio.analisaragro.com.br** (0.7.1)
 
 ## As três perguntas
 

@@ -46,7 +46,7 @@ async function mostrar() {
   $('passo-3').classList.toggle('feito', foi);
   $('enviar-rodada').disabled = !ls.length;
   $('acompanhar').hidden = !foi;
-  $('acompanhar-link').href = `${no}/#/rodada/${par.codigo}`;
+  $('acompanhar-link').href = `${no}/#/rodada/${par.codigo}?${new URLSearchParams({ topico: par.topico, convite: 'enviado' })}`;
 }
 
 $('li').addEventListener('change', mostrar);

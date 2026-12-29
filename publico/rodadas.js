@@ -118,20 +118,23 @@ async function rodada(raiz, codigo, params) {
   const relatorios = el('div', { class: 'relatorios' });
   const fechar = el('div');
   const partes = [];
-  const convidado = params.convite === '1' && !recusaDoTopico(params.topico);
-  if (convidado) partes.push(passosDoConvidado(codigo, params));
-  else if (params.topico) {
+  // Quem veio pelo convite não vê o botão de fechar: um clique adiantado publicaria o
+  // relatório sem quem ainda não enviou. Quem organiza usa o endereço sem "convite".
+  const convidado = !!params.convite && !recusaDoTopico(params.topico);
+  const falta = convidado && params.convite !== 'enviado';
+  if (falta) partes.push(passosDoConvidado(codigo, params));
+  else if (params.topico && !convidado) {
     const link = `${location.origin}/#/rodada/${codigo}?${new URLSearchParams({ topico: params.topico, quando: params.quando || '', convite: '1' })}`;
     const convite = `Você está convidado para uma rodada do Observatório de feed.\n\nVárias pessoas fazem a mesma busca no YouTube, na mesma hora, cada uma na sua conta. Depois dá para ver o quanto a lista muda de uma pessoa para outra. Leva cinco minutos e ninguém é identificado.\n\nBusca: "${params.topico}"\n${params.quando ? `Quando: ${params.quando}\n` : ''}Onde: num computador, com Chrome ou Edge\n\nAbra o link no computador e siga os três passos:\n${link}`;
     const botao = el('button', { type: 'button', class: 'botao-secundario', texto: 'Copiar o convite' });
     botao.addEventListener('click', () => copiar(convite, botao));
     partes.push(el('section', { class: 'painel painel-destaque' },
       el('h2', { texto: 'Convite pronto' }),
-      el('p', { texto: 'Mande este texto aos participantes. Guarde o endereço desta página para acompanhar.' }),
+      el('p', { texto: 'Mande este texto aos participantes. Guarde o endereço desta página: é por ela, e não pelo link do convite, que você acompanha e fecha a rodada.' }),
       el('pre', { class: 'convite', texto: convite }), botao));
   }
   raiz.append(
-    convidado
+    falta
       ? topoDePagina('Você foi convidado para uma rodada', `Todos vão buscar “${params.topico}” no YouTube, cada um na sua conta. Depois dá para ver o quanto a lista muda de uma pessoa para outra.`)
       : topoDePagina(params.topico ? `Rodada: ${params.topico}` : 'Rodada de auditoria', `Código ${codigo}`),
     el('div', { class: 'faixa' }, ...partes, el('section', { class: 'painel' }, el('h2', { texto: 'Ao vivo' }), vivo)),
@@ -142,6 +145,7 @@ async function rodada(raiz, codigo, params) {
     try {
       const r = await api(`/v1/rodadas/${codigo}`);
       const prev = r.previa;
+      if (r.topico && !params.topico) raiz.querySelector('h1').textContent = `Rodada: ${r.topico}`;
       vivo.replaceChildren(...[
         el('div', { class: 'numeros numeros-compactos' },
           el('div', { class: 'numero' }, el('span', { class: 'numero-n', texto: num(r.perfis) }), el('span', { class: 'numero-r', texto: r.perfis === 1 ? 'pessoa enviou' : 'pessoas enviaram' })),
@@ -153,13 +157,13 @@ async function rodada(raiz, codigo, params) {
       if (r.relatorios.length !== ultimo) {
         ultimo = r.relatorios.length;
         if (ultimo) fechar.replaceChildren();
-        if (!r.relatorios.length) relatorios.replaceChildren(el('p', { class: 'vazio', texto: 'Ainda sem relatório. Com cinco pessoas ou mais, o botão para fechar a rodada aparece aqui.' }));
+        if (!r.relatorios.length) relatorios.replaceChildren(el('p', { class: 'vazio', texto: convidado ? 'Ainda sem relatório. Quem organizou a rodada publica quando todos tiverem enviado, e ele aparece aqui.' : 'Ainda sem relatório. Com cinco pessoas ou mais, o botão para fechar a rodada aparece aqui.' }));
         else {
           const { relatorios: todos } = await api('/v1/relatorios');
           relatorios.replaceChildren(...todos.filter((x) => r.relatorios.includes(x.hash)).map(cartaoRelatorio));
         }
       }
-      if (r.perfis >= 5 && !r.relatorios.length && !fechar.childElementCount) fechar.replaceChildren(formularioFechar(codigo, r.topico, consultar));
+      if (r.perfis >= 5 && !r.relatorios.length && !fechar.childElementCount && !convidado) fechar.replaceChildren(formularioFechar(codigo, r.topico, consultar));
     } catch { vivo.replaceChildren(aviso('O nó não respondeu. Tento de novo em 10 segundos.', 'erro')); }
   };
   await consultar();

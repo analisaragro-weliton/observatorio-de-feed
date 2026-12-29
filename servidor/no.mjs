@@ -72,7 +72,7 @@ function servirArquivo(res, [rel, tipo], extra = {}, conhecido = '') {
   res.end(igual ? undefined : corpo);
 }
 
-export const VERSAO = '0.7.0';
+export const VERSAO = '0.7.1';
 const LIMITE_CORPO = 1024 * 1024;
 const LIMITE_LOG = 500;
 const POSTS_POR_MINUTO = 20;

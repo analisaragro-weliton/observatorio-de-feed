@@ -56,10 +56,10 @@ if (cmd === 'nova') {
   const recusa = recusaDoTopico(topico);
   if (recusa) sair(recusa);
   const codigo = randomBytes(8).toString('hex');
-  console.log(`Código da rodada: ${codigo}\n`);
+  const no = new URL(opc('--no') || 'https://observatorio.analisaragro.com.br').origin;
+  console.log(`Código da rodada: ${codigo}\nSua página, para acompanhar e fechar (não mande aos participantes):\n${no}/#/rodada/${codigo}\n`);
   console.log('--- convite (copie e mande aos participantes) ---');
   const quando = opc('--quando') || '';
-  const no = new URL(opc('--no') || 'https://observatorio.analisaragro.com.br').origin;
   console.log(`Você está convidado para uma rodada do Observatório de feed.
 
 Várias pessoas fazem a mesma busca no YouTube, na mesma hora, cada uma na sua
