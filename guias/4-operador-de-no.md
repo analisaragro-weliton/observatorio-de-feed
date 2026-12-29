@@ -14,7 +14,7 @@ servem.
 ## Subir
 
 ```
-git clone <repositório> /opt/observatorio
+git clone https://github.com/analisaragro-weliton/observatorio-de-feed.git /opt/observatorio
 PORTA=8740 DADOS=/var/lib/observatorio PARES=https://observatorio.analisaragro.com.br node /opt/observatorio/bin/no.mjs
 ```
 
