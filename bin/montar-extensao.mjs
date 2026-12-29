@@ -9,7 +9,7 @@ const raiz = new URL('../', import.meta.url);
 const lib = new URL('extensao/lib/', raiz);
 mkdirSync(lib, { recursive: true });
 
-export const COPIADOS = ['codigos.mjs', 'validar-nucleo.mjs', 'lote.mjs', 'analise.mjs', 'espelho.mjs', 'convite.mjs'];
+export const COPIADOS = ['codigos.mjs', 'validar-nucleo.mjs', 'lote.mjs', 'analise.mjs', 'convite.mjs'];
 const AVISO = '// GERADO por bin/montar-extensao.mjs a partir de src/. Não edite aqui.\n';
 
 export function conteudoEsperado() {

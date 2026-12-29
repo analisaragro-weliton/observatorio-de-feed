@@ -109,7 +109,7 @@ function passosDoConvidado(codigo, { topico, quando }) {
       el('li', { texto: 'Na hora marcada, clique no botão abaixo. A extensão abre a página da rodada e mostra o que fazer.' }),
       el('li', { texto: 'Faça a busca duas vezes e envie. Vão só essas duas buscas, sem nada que identifique você.' })),
     el('a', { class: 'botao', href: linkDoConvite(codigo, topico), target: '_blank', rel: 'noopener noreferrer', texto: 'Entrar na rodada' }),
-    el('p', { class: 'miudo', texto: 'Se abrir só o YouTube, a extensão ainda não está instalada neste navegador. No celular não funciona.' }));
+    el('p', { class: 'miudo', texto: 'O YouTube aparece primeiro. Espere uns 15 segundos: a página da rodada abre sozinha. Se ficar só no YouTube, a extensão ainda não está instalada neste navegador. No celular não funciona.' }));
 }
 
 async function rodada(raiz, codigo, params) {

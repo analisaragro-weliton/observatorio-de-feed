@@ -10,6 +10,10 @@ const daRodada = (lotes, codigo) => Object.values(lotes)
   .filter((l) => l.contexto.par_auditoria === codigo)
   .sort((a, b) => a.inicio.localeCompare(b.inicio));
 
+// Lista curta é página fechada cedo. Comparada com uma inteira, pareceria que o
+// YouTube mostrou outra coisa; por isso não vai.
+const completa = (l) => l.itens.length >= MINIMO;
+
 function passo(n, lote) {
   const total = lote ? lote.itens.length : 0;
   $(`passo-${n}`).classList.toggle('feito', total >= MINIMO);
@@ -42,9 +46,10 @@ async function mostrar() {
   passo(1, boas[0]);
   passo(2, boas[1]);
   const no = noEscolhido || NO_PADRAO;
-  const foi = ls.length > 0 && ls.every((l) => enviados.includes(`${no}|${l.sessao}|${l.itens.length}`));
+  const prontas = ls.filter(completa);
+  const foi = prontas.length > 0 && prontas.every((l) => enviados.includes(`${no}|${l.sessao}|${l.itens.length}`));
   $('passo-3').classList.toggle('feito', foi);
-  $('enviar-rodada').disabled = !ls.length;
+  $('enviar-rodada').disabled = !prontas.length;
   $('acompanhar').hidden = !foi;
   $('acompanhar-link').href = `${no}/#/rodada/${par.codigo}?${new URLSearchParams({ topico: par.topico, convite: 'enviado' })}`;
 }
@@ -68,7 +73,7 @@ for (const n of [1, 2]) {
 
 $('enviar-rodada').addEventListener('click', async () => {
   const { par, lotes = {}, noEscolhido, chaveDoNo = '' } = await chrome.storage.local.get(['par', 'lotes', 'noEscolhido', 'chaveDoNo']);
-  const r = await doar(daRodada(lotes, par.codigo), noEscolhido || NO_PADRAO, chaveDoNo);
+  const r = await doar(daRodada(lotes, par.codigo).filter(completa), noEscolhido || NO_PADRAO, chaveDoNo);
   $('envio-msg').textContent = r.texto;
   $('envio-msg').className = r.ok ? 'bom' : 'aviso';
   mostrar();

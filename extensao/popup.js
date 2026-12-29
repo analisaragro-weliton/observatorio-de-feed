@@ -65,7 +65,7 @@ $('par-salvar').addEventListener('click', async () => {
 
 $('abrir-rodada').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('rodada.html') }));
 $('painel').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('painel.html') }));
-$('espelho').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('espelho.html') }));
+$('espelho').addEventListener('click', () => chrome.tabs.create({ url: NO_PADRAO + '/#/espelho' }));
 $('baixar').addEventListener('click', async () => {
   const { lotes = {} } = await chrome.storage.local.get('lotes');
   baixarDoacao(Object.values(lotes));

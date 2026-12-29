@@ -267,13 +267,13 @@ test('comparar com o estado é o padrão; com o Brasil todo, a pedido', async ()
 
 test('o Brasil inteiro: um algarismo por cidade, igual à análise de cada uma', async () => {
   const pontos = JSON.parse(readFileSync(new URL('../src/municipios-pontos.json', import.meta.url), 'utf8'));
-  assert.equal(pontos.length, 5570);
-  assert.equal(new Set(pontos.map((p) => p[0])).size, 5570);
+  assert.equal(pontos.length, 5571);
+  assert.equal(new Set(pontos.map((p) => p[0])).size, 5571);
   for (const [id, nome, lon, lat, porte] of pontos) assert.ok(/^\d{7}$/.test(id) && nome && lon > -74.1 && lon < -28 && lat > -34 && lat < 5.5 && porte >= 0 && porte <= 3, id);
   const r = await pegar(`/v1/radar/brasil?ramo=farmacia`);
   assert.equal(r.status, 200);
   const b = await r.json();
-  assert.match(b.situacoes, /^[0-4]{5570}$/);
+  assert.match(b.situacoes, /^[0-4]{5571}$/);
   const conta = (cs) => [...b.situacoes].filter((c) => cs.includes(c)).length;
   assert.deepEqual([b.pouca, b.media, b.muita], [conta('14'), conta('2'), conta('3')]);
   const c = await (await pegar(`/v1/radar/cidade?municipio=${ALVO}&ramo=farmacia`)).json();

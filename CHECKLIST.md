@@ -26,8 +26,8 @@ parceiros.
   site diz isso. Qualquer pessoa refaz com `bin/provar-radar.mjs`.
 - **Interface nova (28/12/2026):** a capa e o Radar abrem com o mapa das cidades acesas conforme o
   que falta em cada uma (`publico/ceu.js`, `/v1/radar/brasil`). As 15 telas conferidas em 1366 e em
-  375 pontos de largura, sem erro no console. Um município fica fora do mapa: Boa Esperança do Norte
-  (MT), que o IBGE ainda não desenhou na malha.
+  375 pontos de largura, sem erro no console. O mapa tem os 5.571 municípios,
+  com Boa Esperança do Norte (MT), criado em 2025, desde que o contorno vem da malha v4 do IBGE.
 - **Extensão instalada do zero:** baixada do site num Chrome limpo, gravou duas buscas reais.
   Nada foi enviado ao nó.
 - **Rodada completa, em ensaio local com dados fictícios:** 6 perfis; o método achou o canal

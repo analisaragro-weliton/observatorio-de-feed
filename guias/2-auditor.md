@@ -26,6 +26,9 @@ participantes. Dá no mesmo criar pelo site, em **Rodadas**.
 O convite traz um link. Quem abre vê três passos: instalar a extensão, entrar na
 rodada com um clique e enviar as duas buscas. Ninguém digita código.
 
+A extensão só envia busca com 20 itens ou mais. Lista curta é página fechada cedo,
+e compará-la com uma inteira inventaria diferença entre as pessoas.
+
 ## 3. Fechar e conferir antes de publicar
 
 **Pelo site (mais simples):** abra a página da rodada pelo endereço de quem

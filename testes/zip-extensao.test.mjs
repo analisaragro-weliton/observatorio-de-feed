@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { crc32, zipDaExtensao } from '../servidor/zip-extensao.mjs';
+import { crc32, zipDaExtensao, zipParaLoja } from '../servidor/zip-extensao.mjs';
 
 test('zip da extensão: índice aponta para cada arquivo, e o conteúdo confere', () => {
   assert.equal(crc32(Buffer.from('123456789')), 0xCBF43926);
@@ -20,5 +20,12 @@ test('zip da extensão: índice aponta para cada arquivo, e o conteúdo confere'
     p += 46 + nl;
   }
   assert.equal(p, fim);
-  for (const f of ['manifest.json', 'coleta/youtube.js', 'lib/lote.mjs', 'popup.html']) assert.ok(nomes.includes('observatorio-extensao/' + f), f);
+  for (const f of ['manifest.json', 'icones/128.png', 'coleta/youtube.js', 'lib/lote.mjs', 'popup.html']) assert.ok(nomes.includes('observatorio-extensao/' + f), f);
+});
+
+test('arquivo da loja: mesmo conteúdo, com o manifest na raiz', () => {
+  const nomes = (zip) => { const r = []; let p = zip.readUInt32LE(zip.length - 6); while (zip.readUInt32LE(p) === 0x02014b50) { const nl = zip.readUInt16LE(p + 28); r.push([zip.toString('utf8', p + 46, p + 46 + nl), zip.readUInt32LE(p + 16)]); p += 46 + nl; } return r; };
+  const loja = nomes(zipParaLoja());
+  assert.ok(loja.some(([n]) => n === 'manifest.json'));
+  assert.deepEqual(loja.map(([n, crc]) => ['observatorio-extensao/' + n, crc]), nomes(zipDaExtensao().zip));
 });

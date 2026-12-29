@@ -18,6 +18,8 @@
   const TEXTO_ANUNCIO = /^(patrocinado|anúncio|sponsored|ad|parceria paga)\b/i;
   const TEXTO_AO_VIVO = /^(ao vivo|live)$/i;
 
+  const TELA = { feed_inicial: 'ytd-browse', busca: 'ytd-search', videos_curtos: 'ytd-shorts' };
+
   function contexto(url) {
     if (url.pathname === '/') return 'feed_inicial';
     if (url.pathname === '/results') return 'busca';
@@ -68,8 +70,9 @@
     const url = new URL(href);
     const tipo = contexto(url);
     if (!tipo) return null;
-    // O YouTube guarda as páginas visitadas escondidas no DOM; só a visível conta.
-    const raiz = doc.querySelector('ytd-page-manager > :not([hidden])');
+    // O YouTube guarda as páginas visitadas escondidas no DOM; só a visível conta. E ela
+    // tem de ser a do endereço: na troca, a lista anterior ainda fica visível um instante.
+    const raiz = doc.querySelector(`ytd-page-manager > ${TELA[tipo]}:not([hidden])`);
     if (!raiz) return { tipo, itens: [] };
 
     const todos = [...raiz.querySelectorAll(ITEM)];

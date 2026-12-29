@@ -40,7 +40,7 @@ export function criarCeu({ aoEscolher } = {}) {
   }
 
   // Cada situação é pintada uma vez numa folha à parte; a varredura só revela a nova
-  // por cima da antiga, para não repintar 5.570 luzes a cada quadro no celular.
+  // por cima da antiga, para não repintar 5.571 luzes a cada quadro no celular.
   function pintar(folha, estados) {
     folha.width = tela.width; folha.height = tela.height;
     const c = folha.getContext('2d'), dpr = tela.width / larg, escala = Math.max(0.75, Math.min(1.25, larg / 620));

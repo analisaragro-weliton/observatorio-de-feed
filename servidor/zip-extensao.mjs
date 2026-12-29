@@ -28,12 +28,20 @@ export function montarZip(arquivos) {
   return Buffer.concat([...partes, central, f]);
 }
 
+// Texto sai sempre com a mesma quebra de linha, em qualquer sistema. Imagem sai como está.
+export const conteudo = (url) => (/\.png$/.test(url.pathname) ? readFileSync(url) : Buffer.from(readFileSync(url, 'utf8').replace(/\r\n/g, '\n'), 'utf8'));
+
+const raiz = new URL('../extensao/', import.meta.url);
+const arquivos = (pasta) => readdirSync(raiz, { recursive: true }).map((x) => String(x).replaceAll('\\', '/')).filter((x) => statSync(new URL(x, raiz)).isFile()).sort()
+  .map((n) => [pasta + n, conteudo(new URL(n, raiz))]);
+
+// A loja quer o manifest.json na raiz do arquivo; quem baixa do site extrai uma pasta.
+export const zipParaLoja = () => montarZip(arquivos(''));
+
 let guardado = null;
 export function zipDaExtensao() {
   if (guardado) return guardado;
-  const raiz = new URL('../extensao/', import.meta.url);
-  const nomes = readdirSync(raiz, { recursive: true }).map((x) => String(x).replaceAll('\\', '/')).filter((x) => statSync(new URL(x, raiz)).isFile()).sort();
-  const zip = montarZip(nomes.map((n) => [`observatorio-extensao/${n}`, Buffer.from(readFileSync(new URL(n, raiz), 'utf8').replace(/\r\n/g, '\n'), 'utf8')]));
+  const zip = montarZip(arquivos('observatorio-extensao/'));
   guardado = { zip, sha256: createHash('sha256').update(zip).digest('hex'), versao: JSON.parse(readFileSync(new URL('manifest.json', raiz), 'utf8')).version };
   return guardado;
 }

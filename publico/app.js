@@ -15,6 +15,7 @@ const PAGINAS = {
   formacao: () => import('./paginas.js').then((m) => ({ montar: m.formacao })),
   faq: () => import('./paginas.js').then((m) => ({ montar: m.faq })),
   apoiar: () => import('./paginas.js').then((m) => ({ montar: m.apoiar })),
+  privacidade: () => import('./paginas.js').then((m) => ({ montar: m.privacidade })),
   instalar: () => import('./paginas.js').then((m) => ({ montar: m.instalar })),
   participar: () => import('./paginas.js').then((m) => ({ montar: m.participar })),
 };

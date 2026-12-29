@@ -28,7 +28,7 @@ export function sobre(raiz) {
           'Não é rede social e não tem perfil, seguidor nem curtida.',
           'Não modera, não apaga e não pede que ninguém apague conteúdo.',
           'Não aceita dinheiro, servidor nem patrocínio das plataformas que audita.',
-          'Não guarda nome, e-mail, conta, endereço ou o texto das suas buscas.',
+          'Não anota na extensão nome, e-mail, conta, endereço ou o texto das suas buscas.',
         ])),
       bloco('Como a conta é feita',
         'A semelhança entre duas listas é medida pela sobreposição ponderada pelo posto (RBO, com p = 0,9): o primeiro lugar pesa mais que o décimo, porque é o que quase todo mundo vê. Ao lado, a fração de itens em comum no topo 10 e a parcela de anúncios em cada faixa de posição.',
@@ -118,11 +118,61 @@ export async function instalar(raiz) {
           el('li', { texto: 'A busca que você digita não é guardada. Só fica anotado se ela é a busca combinada de uma rodada.' }),
           el('li', { texto: 'O que você envia fica público e não se apaga. É anônimo, com um pseudônimo sorteado no seu computador.' }),
           el('li', { texto: 'É uma versão de teste, com código aberto. A revisão de privacidade por alguém de fora ainda não foi feita, e ela ainda não está na loja do Chrome.' }),
-          el('li', { texto: 'Não funciona no celular.' })))));
+          el('li', { texto: 'Não funciona no celular.' }),
+          el('li', {}, 'Tudo o que ela anota está na ', el('a', { href: '#/privacidade', texto: 'política de privacidade' }), '.')))));
   try {
     const x = await api('/v1/extensao');
     ficha.textContent = `Versão ${x.versao}, ${num(x.bytes / 1024)} kB. Código do arquivo (SHA-256): ${x.sha256}`;
   } catch { /* o download funciona sem a ficha */ }
+}
+
+// ---------- política de privacidade (a loja de extensões pede este endereço) ----------
+// Cada frase daqui descreve o que o código faz. Mudou o código, mude a frase e a data.
+export async function privacidade(raiz) {
+  const c = await api('/v1/contato').catch(() => ({}));
+  raiz.append(
+    topoDePagina('Política de privacidade', 'O que a extensão e o site anotam, para onde vai e como apagar. Vale desde 29 de dezembro de 2026.'),
+    el('div', { class: 'faixa texto-largo' },
+      bloco('Em resumo', lista([
+        'A extensão só anota depois que você lê o aviso e aceita. Nada sai do seu computador sem você clicar em enviar.',
+        'Não vendemos nem alugamos dados, não mostramos anúncio e não usamos rastreador de outras empresas.',
+        'O que você envia para uma rodada fica público e não se apaga. Leia a parte “O que não dá para apagar” antes de enviar.',
+      ])),
+      bloco('A extensão do navegador',
+        'Ela funciona só em www.youtube.com, na página inicial, na busca e nos vídeos curtos. Serve a um único fim: medir quanto a lista que o YouTube mostra muda de uma pessoa para outra. De cada lista, ela anota:',
+        lista([
+          'a posição de cada item, se é vídeo, transmissão ao vivo, vídeo curto ou anúncio, e o rótulo do anúncio, como “Patrocinado”;',
+          'um código no lugar do vídeo e outro no lugar do canal;',
+          'o tipo de página e a hora de início, arredondada para 15 minutos;',
+          'o código e o assunto da rodada, só quando a sua busca é a combinada;',
+          'um pseudônimo, sorteado no seu computador, igual em todos os seus envios.',
+        ]),
+        'Ela não anota título, comentário, mensagem, nome da conta, e-mail, senha nem o texto das suas outras buscas. Também não vê outros sites.',
+        'O código de um vídeo esconde o título, mas não é segredo absoluto: quem já tem o endereço de um vídeo consegue calcular o código e ver se ele está numa lista.',
+        'Tudo fica guardado no seu navegador. Para apagar, clique no ícone da extensão e em “Apagar tudo que foi anotado”, ou remova a extensão.'),
+      bloco('Quando você envia',
+        'Ao clicar em enviar, o navegador pergunta se a extensão pode acessar o endereço do observatório, e ela pede mais uma confirmação. Vão só os itens da lista acima. O pseudônimo permite ver que dois envios são da mesma pessoa, mas não quem ela é.'),
+      bloco('O que não dá para apagar',
+        'O que entra numa rodada é público, recebe assinatura e pode ser copiado por outros servidores da rede. É isso que impede alguém de mudar um resultado depois, e é por isso que não conseguimos apagar um envio, nem a pedido. Se tiver dúvida, não envie.',
+        'O mesmo vale para as notas de contexto publicadas.'),
+      bloco('O Espelho e as doações para os mapas',
+        'O Espelho lê os seus arquivos do Google dentro do seu navegador. Eles não são enviados.',
+        'Se você quiser, pode doar um resumo para os mapas. Ele leva a cidade que você escolheu, contagens por tipo de negócio, plataforma, tipo de uso, assunto, mês e hora do dia e, só se você deixar, palavras que mais pesquisou. A tela mostra antes tudo o que vai sair. O mapa só mostra um lugar quando 5 ou mais pessoas de lá doaram.'),
+      bloco('O Radar de oportunidades', lista([
+        'Para contar as cidades grátis, o endereço de internet (IP) vira um código embaralhado.',
+        'Se você confirmar um e-mail, guardamos um código embaralhado, as duas primeiras letras e o provedor, como an***@gmail.com, e quais cidades abriu. Um cookie reconhece você por até um ano.',
+        'A empresa Brevo recebe o seu e-mail para entregar o código.',
+        'Se você pagar por Pix, o Mercado Pago recebe o seu e-mail e os dados do pagamento. Nós guardamos o número do pagamento, a hora e se as cidades foram liberadas.',
+      ])),
+      bloco('Registro de visitas do servidor',
+        'Como quase todo site, o servidor anota as visitas: endereço de internet, hora, página pedida e navegador. Isso inclui o momento em que uma lista ou doação é enviada. O registro serve para achar defeito e barrar ataque, some em cerca de 15 dias e não é público.'),
+      bloco('Por quanto tempo',
+        'Os dados do Radar e as doações para os mapas ficam enquanto o projeto existir ou até você pedir para apagar. As cópias de segurança do servidor são apagadas depois de cerca de 30 dias.'),
+      bloco('Seus direitos',
+        'Pela Lei Geral de Proteção de Dados, você pode pedir para ver, corrigir ou apagar o que temos sobre você. Para achar os dados do Radar, precisamos do e-mail que você usou. A doação para os mapas não tem nome: para achá-la, precisamos do código guardado no navegador em que você doou.',
+        c.email ? el('p', {}, 'Escreva para ', el('a', { href: `mailto:${c.email}`, texto: c.email }), '.') : 'Fale com quem mantém este nó.'),
+      bloco('Mudanças',
+        el('p', {}, 'Se esta política mudar, a data do começo muda junto, e as versões antigas continuam no ', el('a', { href: 'https://github.com/analisaragro-weliton/observatorio-de-feed', rel: 'noopener', texto: 'código aberto do projeto' }), '.'))));
 }
 
 // ---------- apoiar com Pix (QR fixo; não libera nada, é apoio) ----------

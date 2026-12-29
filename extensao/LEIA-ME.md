@@ -16,7 +16,7 @@
 | Doação | botão "Baixar minha doação" | Gera um arquivo; nada é enviado sozinho |
 | Rodada | link do convite, ou “Continuar a rodada” | O convite aceito; envia só as buscas da rodada, no clique |
 | Painel | botão "Abrir painel" | Nada: calcula na hora, sobre as suas sessões e as importadas |
-| Espelho | botão "Espelho" | Nada: lê os arquivos do Google em memória e esquece ao fechar |
+| Espelho | botão "Abrir o Espelho no site" | Abre a página do site, que lê os arquivos do Google no próprio navegador e esquece ao fechar |
 
 Permissões: só `storage`, e só roda em `www.youtube.com`. A única chamada de rede
 está em `envio.js`, chamada por `doar.js` depois do clique em Enviar, e um teste reprova

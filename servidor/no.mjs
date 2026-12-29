@@ -72,7 +72,7 @@ function servirArquivo(res, [rel, tipo], extra = {}, conhecido = '') {
   res.end(igual ? undefined : corpo);
 }
 
-export const VERSAO = '0.7.1';
+export const VERSAO = '0.7.2';
 const LIMITE_CORPO = 1024 * 1024;
 const LIMITE_LOG = 500;
 const POSTS_POR_MINUTO = 20;
@@ -297,6 +297,8 @@ export function criarNo({ dir, pares = [], confiarProxy = false, agora, acesso =
     }
     if (metodo === 'GET' && PUBLICOS[p]) return servirArquivo(res, PUBLICOS[p], confiarProxy ? { 'strict-transport-security': 'max-age=31536000' } : {}, req.headers['if-none-match']);
 
+    // Endereço sem # para quem só aceita link comum, como o cadastro das lojas de extensão.
+    if (metodo === 'GET' && p === '/privacidade') { res.writeHead(302, { location: '/#/privacidade' }); return res.end(); }
     if (metodo === 'GET' && p === '/v1/contato') return responder(res, 200, lerContato());
     if (metodo === 'GET' && p === '/pix-apoio.png') return servirArquivo(res, [() => readFileSync(join(dir, 'contato', 'pix-apoio.png')), 'image/png'], {}, req.headers['if-none-match']);
 

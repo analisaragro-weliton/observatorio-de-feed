@@ -159,15 +159,15 @@ export function criarRadar({ dir, buscar = fetch, agora = () => Date.now(), regi
     return out;
   });
   // Contorno de todos os municípios de um estado (qualidade mínima: o mapa do estado é pequeno).
-  const malhaBr = () => cacheado('ibge-malha-br', 180 * DIA, async () => {
-    const g = await json('https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?intrarregiao=UF&formato=application/vnd.geo%2Bjson&qualidade=minima');
+  const malhaBr = () => cacheado('ibge-malha4-br', 180 * DIA, async () => {
+    const g = await json('https://servicodados.ibge.gov.br/api/v4/malhas/paises/BR?intrarregiao=UF&formato=application/vnd.geo%2Bjson&qualidade=minima');
     return { ufs: (g.features || []).map((f) => ({ id: UF_DO_CODIGO[String(f.properties?.codarea || '')], tipo: f.geometry?.type, coords: f.geometry?.coordinates })).filter((m) => m.id && m.coords) };
   });
-  const malhaUf = (codUf) => cacheado(`ibge-malha-uf-${codUf}`, 180 * DIA, async () => {
-    const g = await json(`https://servicodados.ibge.gov.br/api/v3/malhas/estados/${codUf}?intrarregiao=municipio&formato=application/vnd.geo%2Bjson&qualidade=minima`);
+  const malhaUf = (codUf) => cacheado(`ibge-malha4-uf-${codUf}`, 180 * DIA, async () => {
+    const g = await json(`https://servicodados.ibge.gov.br/api/v4/malhas/estados/${codUf}?intrarregiao=municipio&formato=application/vnd.geo%2Bjson&qualidade=minima`);
     return { municipios: (g.features || []).map((f) => ({ id: String(f.properties?.codarea || ''), tipo: f.geometry?.type, coords: f.geometry?.coordinates })).filter((m) => /^\d{7}$/.test(m.id) && m.coords) };
   });
-  const malha = (id) => cacheado(`ibge-malha-${id}`, 180 * DIA, () => json(`https://servicodados.ibge.gov.br/api/v3/malhas/municipios/${id}?formato=application/vnd.geo%2Bjson&qualidade=intermediaria`));
+  const malha = (id) => cacheado(`ibge-malha4-${id}`, 180 * DIA, () => json(`https://servicodados.ibge.gov.br/api/v4/malhas/municipios/${id}?formato=application/vnd.geo%2Bjson&qualidade=intermediaria`));
 
   // ---------- o esperado para o porte e a renda, e as cidades parecidas ----------
   // src/radar-modelo.mjs diz quanto do ramo cidades daquele tamanho e daquela renda

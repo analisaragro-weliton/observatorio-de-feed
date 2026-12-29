@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { montarLote, normalizarConsulta } from '../src/lote.mjs';
@@ -195,6 +196,18 @@ test('espelho aguenta histórico grande (sem estourar a pilha)', () => {
 
 // ---------- extensão ----------
 
+test('o leitor do YouTube só lê a lista da página do endereço', () => {
+  const lido = [];
+  const doc = { querySelector: (sel) => { lido.push(sel); return null; } };
+  const caixa = vm.createContext({ URL, crypto });
+  vm.runInContext(readFileSync(new URL('extensao/coleta/youtube.js', raiz), 'utf8'), caixa);
+  for (const [url, tela] of [['/', 'ytd-browse'], ['/results?search_query=soja', 'ytd-search'], ['/shorts/abc', 'ytd-shorts']]) {
+    assert.equal(caixa.extrairYoutube(doc, 'https://www.youtube.com' + url).itens.length, 0);
+    assert.equal(lido.pop(), `ytd-page-manager > ${tela}:not([hidden])`);
+  }
+  assert.equal(caixa.extrairYoutube(doc, 'https://www.youtube.com/watch?v=1'), null);
+});
+
 test('extensao/lib está igual a src/ (rode bin/montar-extensao.mjs)', () => {
   for (const [nome, texto] of Object.entries(conteudoEsperado())) {
     assert.equal(readFileSync(new URL(`extensao/lib/${nome}`, raiz), 'utf8'), texto, `extensao/lib/${nome} desatualizado`);
@@ -210,7 +223,7 @@ test('a extensão pede o mínimo: só storage, só youtube.com; nó só sob pedi
 });
 
 test('o espelho não grava nem envia nada', () => {
-  const fontes = ['extensao/espelho.js', 'src/espelho.mjs'].map((f) => readFileSync(new URL(f, raiz), 'utf8'));
+  const fontes = ['src/espelho.mjs'].map((f) => readFileSync(new URL(f, raiz), 'utf8'));
   for (const s of fontes) {
     assert.doesNotMatch(s, /chrome\.storage|localStorage|indexedDB|fetch\(|sendMessage|XMLHttpRequest|download/);
   }

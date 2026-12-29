@@ -25,9 +25,27 @@
     jaVistas.set(endereco, { sessao, inicioMs });
   }
 
-  async function ler() {
-    const { consentimento, par } = await chrome.storage.local.get(['consentimento', 'par']);
-    if (!consentimento || !consentimento.aceito) return;
+  // O consentimento e a rodada ficam à mão, e não são buscados a cada leitura: ao fechar
+  // a aba só dá tempo do que não espera por nada.
+  let config = {};
+  const buscarConfig = () => chrome.storage.local.get(['consentimento', 'par']).then((c) => { config = c; agendar(); }).catch(() => {});
+  chrome.storage.onChanged.addListener((m) => { if (m.consentimento || m.par) buscarConfig(); });
+
+  let ultimaMandada = '';
+
+  // Entre o começo e o fim de uma troca de página, o YouTube já mudou o endereço mas
+  // ainda mostra a lista anterior. Ler ali gravaria a lista errada na busca nova.
+  const PACIENCIA_MS = 10000;
+  let trocandoDesde = 0;
+  // Na primeira visita o YouTube recarrega a página sozinho para acertar o tema claro ou
+  // escuro. O pedaço lido antes disso não é outra busca: o service worker o descarta.
+  // Vale só para a primeira lista desta página; a próxima busca já é outra.
+  let recarregou = new URLSearchParams(location.search).has('themeRefresh');
+  const trocando = () => trocandoDesde && Date.now() - trocandoDesde < PACIENCIA_MS;
+
+  function ler() {
+    const { consentimento, par } = config;
+    if (!consentimento || !consentimento.aceito || trocando()) return;
     if (!consentimento.plataformas || !consentimento.plataformas.includes('youtube')) return;
 
     novaSessaoSePreciso();
@@ -40,8 +58,15 @@
     }
     const itens = r.itens.map(({ idConteudo, idAutor, tipo_midia, patrocinado, rotulo }) =>
       ({ idConteudo, idAutor, tipo_midia, patrocinado, rotulo }));
-    chrome.runtime.sendMessage({ tipo: 'leitura', plataforma: 'youtube', sessao, inicioMs, contexto, itens })
-      .catch(() => { /* extensão recarregada: a próxima leitura tenta de novo */ });
+
+    // A mesma lista não é gravada de novo: num computador lento, regravar a cada dois
+    // segundos forma fila e a leitura que importa chega tarde. O anúncio sem link tem
+    // código sorteado a cada leitura, e por isso fica fora da comparação.
+    const retrato = JSON.stringify([sessao, contexto, itens.map((i) => (i.idConteudo.startsWith('anuncio-sem-id:') ? 'sem-id' : i))]);
+    if (retrato === ultimaMandada) return;
+    ultimaMandada = retrato;
+    chrome.runtime.sendMessage({ tipo: 'leitura', plataforma: 'youtube', sessao, inicioMs, contexto, itens, recarregou })
+      .catch(() => { ultimaMandada = ''; /* extensão recarregada: a próxima leitura tenta de novo */ });
   }
 
   // Limita a uma leitura a cada ESPERA_MS. Não é "espera parar de mexer": o
@@ -60,7 +85,13 @@
 
   new MutationObserver(agendar).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener('popstate', () => { voltou = true; });
-  document.addEventListener('yt-navigate-finish', () => { sessao = null; agendar(); });
+  document.addEventListener('yt-navigate-start', () => { ler(); trocandoDesde = Date.now(); });
+  document.addEventListener('yt-navigate-finish', () => {
+    // Ao abrir a aba o YouTube avisa só o fim, sem o começo: é a mesma visita.
+    if (trocandoDesde) { sessao = null; recarregou = false; }
+    trocandoDesde = 0;
+    agendar();
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(timer); timer = null; ler(); } });
-  agendar();
+  buscarConfig();
 })();
