@@ -1,0 +1,7 @@
+[Unit]
+Description=Observatório: cópia diária dos dados que não dá para refazer
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /opt/observatorio/servidor/copia-dados.sh
+Nice=10

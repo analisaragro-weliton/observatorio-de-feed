@@ -1,0 +1,9 @@
+dados-no/
+node_modules/
+*-chave.json
+chave*.json
+
+contato/
+*token*
+brevo.json
+servidor.txt

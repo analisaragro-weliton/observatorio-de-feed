@@ -1,0 +1,14 @@
+[Unit]
+Description=Observatório: agrega a base aberta do CNPJ para o Radar
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=observatorio
+Group=observatorio
+Environment=DADOS=/var/lib/observatorio
+WorkingDirectory=/opt/observatorio
+ExecStart=/usr/bin/node --max-old-space-size=2048 bin/cnpj-agregar.mjs
+Nice=10
+IOSchedulingClass=idle
+MemoryMax=2500M

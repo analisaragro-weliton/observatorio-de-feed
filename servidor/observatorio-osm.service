@@ -1,0 +1,14 @@
+[Unit]
+Description=Observatório: base local do OpenStreetMap para o mapa do Radar
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=observatorio
+Group=observatorio
+Environment=DADOS=/var/lib/observatorio
+WorkingDirectory=/opt/observatorio
+ExecStart=/bin/sh /opt/observatorio/servidor/osm-atualizar.sh
+Nice=10
+IOSchedulingClass=idle
+MemoryMax=2500M

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel — Observatório de feed</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="painel">
+  <header>
+    <h1>Painel de feeds</h1>
+    <p class="miudo">Tudo aqui é calculado neste computador, sobre lotes já anonimizados.</p>
+  </header>
+
+  <section>
+    <h2>De onde vêm os dados</h2>
+    <p><span id="n-proprios">0</span> sessões suas · <span id="n-importados">0</span> importadas de outros perfis</p>
+    <label class="botao">Importar doações (.json) <input type="file" id="importar" accept=".json,application/json" multiple hidden></label>
+    <button id="limpar-importados">Tirar as importadas</button>
+    <p class="aviso" id="msg-import" hidden></p>
+  </section>
+
+  <section>
+    <h2>Pares de auditoria</h2>
+    <p class="miudo">Perfis diferentes buscaram o mesmo tópico na mesma rodada. <b>Semelhança</b> 100% = viram a mesma lista na mesma ordem; perto de 0% = listas diferentes. Pesa mais o topo da lista.</p>
+    <div id="pares"></div>
+    <p><button id="nova-rodada">Sortear código para uma nova rodada</button> <code id="codigo-rodada"></code></p>
+  </section>
+
+  <section>
+    <h2>Onde os anúncios aparecem</h2>
+    <div id="faixas"></div>
+  </section>
+
+  <section>
+    <h2>Suas sessões</h2>
+    <p class="miudo"><b>Concentração</b>: que parte da lista veio dos 5 canais que mais apareceram nela.</p>
+    <div id="sessoes"></div>
+  </section>
+
+  <script type="module" src="painel.js"></script>
+</body>
+</html>

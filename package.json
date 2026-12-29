@@ -1,0 +1,15 @@
+{
+  "name": "observatorio-de-feed",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://observatorio.analisaragro.com.br",
+  "repository": { "type": "git", "url": "git+https://github.com/analisaragro-weliton/observatorio-de-feed.git" },
+  "description": "Auditoria cidadã de algoritmos de feed com dados doados e anonimizados na origem.",
+  "scripts": {
+    "testar": "node --test testes/*.test.mjs",
+    "validar": "node bin/validar.mjs",
+    "no": "node bin/no.mjs"
+  }
+}

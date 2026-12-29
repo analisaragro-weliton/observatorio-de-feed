@@ -1,0 +1,4 @@
+# Mesmo arquivo, byte a byte, em qualquer sistema: a impressão digital do método depende disso.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary

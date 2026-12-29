@@ -1,0 +1,10 @@
+[Unit]
+Description=Atualiza a base do OpenStreetMap do Radar todo mês
+
+[Timer]
+OnCalendar=*-*-05 04:00
+Persistent=true
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target

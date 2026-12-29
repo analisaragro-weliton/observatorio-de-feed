@@ -1,0 +1,52 @@
+{
+  "versao_esquema": "0.1.0",
+  "contribuidor": "3f9a1c0e7b2d4a6f8e1c3b5d7f9a0c2e",
+  "sessao": "9c4e2a7f1b3d5e80",
+  "plataforma": "instagram",
+  "contexto": {
+    "tipo": "busca",
+    "topico": "@fulano",
+    "par_auditoria": "1a2b3c4d5e6f7081"
+  },
+  "inicio": "2026-12-08T14:37Z",
+  "itens": [
+    {
+      "posicao": 1,
+      "conteudo": "827cb3d5404aacfdc6a1ae831806016344936d1443d64cbf26c7d4de814111d9",
+      "autor": "bdb4d08e0fc7d48e2b3b4772743973066e3862d95d51526ac24798516d784b90",
+      "tipo_midia": "video",
+      "patrocinado": false,
+      "texto_legenda": "algo que a pessoa postou"
+    },
+    {
+      "posicao": 1,
+      "conteudo": "2121e076820bdb74945f8bdaab2173ac22a35173747fe9b89b20098bbc384647",
+      "autor": "3cd3041e87b051ac03cdf663ebe2791f4a06ee1f44d0cc93e85a8a805b2b0e1d",
+      "tipo_midia": "imagem",
+      "patrocinado": false
+    },
+    {
+      "posicao": 3,
+      "conteudo": "612a58a8441cf052c0241d124ab4b7f7e1a32b66c83de0716bf24c9bf67f841f",
+      "autor": "9f46ba3007a0644bb2daa44c028d22c35ca932a78fdfe8b2f2a5b7affa608fc8",
+      "tipo_midia": "video",
+      "patrocinado": true,
+      "rotulo_patrocinio": "Patrocinado"
+    },
+    {
+      "posicao": 4,
+      "conteudo": "1757b02abe21839ce7653a1b31f4ad874551d2166abadc5647825664d377822e",
+      "autor": "bdb4d08e0fc7d48e2b3b4772743973066e3862d95d51526ac24798516d784b90",
+      "tipo_midia": "carrossel",
+      "patrocinado": false
+    },
+    {
+      "posicao": 5,
+      "conteudo": "eaa9a23444681bfd1fb66a3f07814c0d9b4338d4616dde83553d5274584a0149",
+      "autor": "3cd3041e87b051ac03cdf663ebe2791f4a06ee1f44d0cc93e85a8a805b2b0e1d",
+      "tipo_midia": "video",
+      "patrocinado": false
+    }
+  ],
+  "contribuidor_email": "fulano@exemplo.com"
+}
